@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scanner App</title>
+<style>
+body {
+  background:#080b12;
+  color:#00eaff;
+  font-family:Arial,sans-serif;
+  padding:20px;
+  text-align:center;
+}
+.card {
+  background:#111827;
+  border:1px solid #00eaff;
+  border-radius:15px;
+  padding:20px;
+  margin-top:30px;
+}
+input {
+  width:90%;
+  padding:14px;
+  border-radius:10px;
+  border:1px solid #00eaff;
+  background:#080b12;
+  color:white;
+}
+button {
+  width:100%;
+  padding:14px;
+  margin-top:15px;
+  border:0;
+  border-radius:10px;
+  background:#00eaff;
+  font-weight:bold;
+}
+#result {
+  color:white;
+  margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<h1>SCANNER APP</h1>
+<p>CYBER SECURITY DEMO</p>
+
+<div class="card">
+<h3>Link Safety Checker</h3>
+<input id="url" placeholder="Enter website link">
+<button onclick="check()">CHECK LINK</button>
+<div id="result"></div>
+</div>
+
+<script>
+function check(){
+ let s=document.getElementById("url").value.trim();
+ let r=document.getElementById("result");
+ if(!s){
+  r.innerHTML="Enter a link first.";
+  return;
+ }
+ try{
+  let u=new URL(s);
+  let warnings=[];
+  if(u.protocol!=="https:")
+    warnings.push("Link does not use HTTPS");
+  if(u.username || u.password)
+    warnings.push("Unusual login information in URL");
+  if(u.hostname.includes("xn--"))
+    warnings.push("Encoded domain name detected");
+  if(warnings.length){
+    r.innerHTML="<h3>CAUTION</h3>"+warnings.join("<br>");
+  }else{
+    r.innerHTML="<h3>Basic checks passed</h3>These checks cannot confirm that a website is safe.";
+  }
+ }catch(e){
+  r.innerHTML="Invalid website address.";
+ }
+}
+</script>
+
+</body>
+</html>
