@@ -1,86 +1,191 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scanner App</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYBER LINK SCANNER</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background:#080b12;
-  color:#00eaff;
-  font-family:Arial,sans-serif;
-  padding:20px;
-  text-align:center;
+  background: #050914;
+  color: #00eaff;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  margin: 0;
 }
+
+.container {
+  max-width: 500px;
+  margin: auto;
+}
+
+h1 {
+  text-align: center;
+  text-shadow: 0 0 12px #00eaff;
+  margin-top: 35px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #9bb9c9;
+}
+
 .card {
-  background:#111827;
-  border:1px solid #00eaff;
-  border-radius:15px;
-  padding:20px;
-  margin-top:30px;
+  border: 1px solid #00eaff;
+  border-radius: 16px;
+  padding: 20px;
+  background: #101827;
+  margin-top: 25px;
+  box-shadow: 0 0 15px #003b55;
 }
+
 input {
-  width:90%;
-  padding:14px;
-  border-radius:10px;
-  border:1px solid #00eaff;
-  background:#080b12;
-  color:white;
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #00eaff;
+  background: #050914;
+  color: white;
+  font-size: 16px;
 }
+
 button {
-  width:100%;
-  padding:14px;
-  margin-top:15px;
-  border:0;
-  border-radius:10px;
-  background:#00eaff;
-  font-weight:bold;
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #00eaff;
+  color: #050914;
+  font-weight: bold;
+  font-size: 16px;
 }
+
 #result {
-  color:white;
-  margin-top:20px;
+  margin-top: 20px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 30px;
+  color: #6e8999;
+  font-size: 12px;
 }
 </style>
-<head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scanner App</title>
-<link rel="manifest" href="./manifest.json">
+</head>
+
 <body>
 
-<h1>SCANNER APP</h1>
-<p>CYBER SECURITY DEMO</p>
+<div class="container">
+
+<h1>CYBER LINK SCANNER</h1>
+
+<p class="subtitle">
+Cyber Security Learning Tool
+</p>
 
 <div class="card">
-<h3>Link Safety Checker</h3>
-<input id="url" placeholder="Enter website link">
-<button onclick="check()">CHECK LINK</button>
+
+<h3>LINK ANALYZER</h3>
+
+<input
+id="url"
+type="text"
+placeholder="Paste a website link here"
+/>
+
+<button onclick="scan()">SCAN LINK</button>
+
 <div id="result"></div>
+
+</div>
+
+<p class="footer">
+CYBER SECURITY EDUCATION TOOL
+</p>
+
 </div>
 
 <script>
-function check(){
- let s=document.getElementById("url").value.trim();
- let r=document.getElementById("result");
- if(!s){
-  r.innerHTML="Enter a link first.";
+function scan() {
+
+const input = document.getElementById("url").value.trim();
+const result = document.getElementById("result");
+
+result.innerHTML = "";
+
+if (!input) {
+  result.textContent = "Please enter a link.";
   return;
- }
- try{
-  let u=new URL(s);
-  let warnings=[];
-  if(u.protocol!=="https:")
-    warnings.push("Link does not use HTTPS");
-  if(u.username || u.password)
-    warnings.push("Unusual login information in URL");
-  if(u.hostname.includes("xn--"))
-    warnings.push("Encoded domain name detected");
-  if(warnings.length){
-    r.innerHTML="<h3>CAUTION</h3>"+warnings.join("<br>");
-  }else{
-    r.innerHTML="<h3>Basic checks passed</h3>These checks cannot confirm that a website is safe.";
-  }
- }catch(e){
-  r.innerHTML="Invalid website address.";
- }
+}
+
+let address = input;
+
+if (!/^https?:\/\//i.test(address)) {
+  address = "https://" + address;
+}
+
+try {
+
+const u = new URL(address);
+let warnings = [];
+
+if (u.protocol !== "https:") {
+  warnings.push("The link does not use HTTPS.");
+}
+
+if (u.username || u.password) {
+  warnings.push("URL contains embedded login information.");
+}
+
+if (u.hostname.startsWith("xn--")) {
+  warnings.push("The domain uses encoded characters.");
+}
+
+if (u.hostname.split(".").length > 5) {
+  warnings.push("The domain has many subdomains.");
+}
+
+if (u.hostname.includes("-")) {
+  warnings.push("The domain contains hyphens.");
+}
+
+if (warnings.length > 0) {
+
+result.innerHTML = "<h3>⚠ WARNINGS</h3>";
+
+warnings.forEach(function(w) {
+  const p = document.createElement("p");
+  p.textContent = "• " + w;
+  result.appendChild(p);
+});
+
+} else {
+
+result.innerHTML =
+"<h3>Basic checks passed</h3>" +
+" No obvious warning was detected by these checks.";
+
+}
+
+const note = document.createElement("p");
+note.textContent =
+"These checks cannot confirm whether a website is safe.";
+result.appendChild(note);
+
+} catch (e) {
+
+result.textContent = "Invalid URL. Please check the link.";
+
+}
+
 }
 </script>
 
